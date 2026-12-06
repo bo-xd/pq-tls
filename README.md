@@ -58,7 +58,7 @@ $$\text{Compress}_d(x) = \left\lceil \frac{2^d}{q} \cdot x \right\rfloor \bmod 2
 
 IND-CCA2 security is achieved via the FIPS 203 Fujisaki–Okamoto transform with **implicit rejection**:
 
-1. **Encapsulation**: Sample $m \xleftarrow{\$} \{0,1\}^{256}$, compute $(K, r) = \text{SHA3-512}(m \parallel \text{SHA3-256}(\text{ek}))$, and output $c = \text{K-PKE.Encrypt}(\text{ek}, m, r)$.
+1. **Encapsulation**: Sample $m \xleftarrow{R} \{0,1\}^{256}$, compute $(K, r) = \text{SHA3-512}(m \parallel \text{SHA3-256}(\text{ek}))$, and output $c = \text{K-PKE.Encrypt}(\text{ek}, m, r)$.
 2. **Decapsulation**: Decrypt $m' = \text{K-PKE.Decrypt}(\text{dk}_{\text{PKE}}, c)$, re-encrypt $c' = \text{K-PKE.Encrypt}(\text{ek}_{\text{PKE}}, m', r')$, and return in constant time:
    $$K_{\text{out}} = \begin{cases} K' & \text{if } c = c' \\ \text{SHAKE256}(z \parallel c,\, 256) & \text{if } c \neq c' \end{cases}$$
 
