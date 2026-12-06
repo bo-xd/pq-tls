@@ -1,0 +1,4 @@
+*.o
+test
+server
+client
